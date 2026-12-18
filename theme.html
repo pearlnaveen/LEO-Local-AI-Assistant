@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Amazing Spider-Chat // Issue #42</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,700&family=Permanent+Marker&family=Space+Grotesk:wght@700&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        comic: ['"Bangers"', 'cursive'],
+                        marker: ['"Permanent Marker"', 'cursive'],
+                        body: ['"Comic Neue"', 'sans-serif'],
+                        action: ['"Space Grotesk"', 'sans-serif']
+                    },
+                    colors: {
+                        spidey: {
+                            red: '#E22633',
+                            darkred: '#9B131E',
+                            blue: '#1358C8',
+                            deepblue: '#0C2A63',
+                            yellow: '#FFD200',
+                            gold: '#FFAE00',
+                            black: '#10121A',
+                            paper: '#FDFCF7',
+                            gray: '#E9ECF2'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #10121A;
+            border-left: 2px solid #000;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #FFD200;
+            border: 2px solid #000;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E22633;
+        }
+
+        /* Comic Neo-brutalist hard drop shadows */
+        .comic-shadow-sm {
+            box-shadow: 3px 3px 0px #000000;
+        }
+
+        .comic-shadow {
+            box-shadow: 5px 5px 0px #000000;
+        }
+
+        .comic-shadow-lg {
+            box-shadow: 8px 8px 0px #000000;
+        }
+
+        .comic-shadow-red {
+            box-shadow: 6px 6px 0px #E22633;
+        }
+
+        .comic-shadow-blue {
+            box-shadow: 6px 6px 0px #1358C8;
+        }
+
+        /* Authentic Ben-Day Halftone Dot Grid */
+        .benday-pattern {
+            background-image: radial-gradient(rgba(0, 0, 0, 0.12) 1.5px, transparent 1.5px);
+            background-size: 8px 8px;
+        }
+
+        .benday-red-dots {
+            background-image: radial-gradient(rgba(226, 38, 51, 0.22) 1.8px, transparent 1.8px);
+            background-size: 9px 9px;
+        }
+
+        .benday-blue-dots {
+            background-image: radial-gradient(rgba(19, 88, 200, 0.22) 1.8px, transparent 1.8px);
+            background-size: 9px 9px;
+        }
+
+        /* Web Net overlay texture */
+        .web-mesh-bg {
+            background-color: #0b0d14;
+            background-image:
+                radial-gradient(circle at 50% 0%, #1e1122 0%, #090a10 70%),
+                repeating-radial-gradient(circle at 50% -20%, transparent 0, transparent 25px, rgba(255, 255, 255, 0.03) 26px, transparent 28px),
+                linear-gradient(45deg, rgba(226, 38, 51, 0.06) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(19, 88, 200, 0.06) 25%, transparent 25%);
+            background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+        }
+
+        /* Speech bubble pointers */
+        .speech-tail-left::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 18px;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 14px 14px 0 0;
+            border-color: #000 transparent transparent transparent;
+        }
+
+        .speech-tail-left::before {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 20px;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 10px 10px 0 0;
+            border-color: inherit transparent transparent transparent;
+            z-index: 2;
+        }
+
+        .speech-tail-right::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            right: 18px;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 14px 14px 0;
+            border-color: transparent #000 transparent transparent;
+        }
+
+        .speech-tail-right::before {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 20px;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 10px 10px 0;
+            border-color: transparent inherit transparent transparent;
+            z-index: 2;
+        }
+
+        /* Spider-Sense Tingle Animation */
+        @keyframes spideySenseWave {
+
+            0%,
+            100% {
+                opacity: 0.2;
+                transform: scale(0.95);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.15);
+                filter: drop-shadow(0 0 8px #FFD200);
+            }
+        }
+
+        .tingle-active {
+            animation: spideySenseWave 0.6s infinite ease-in-out alternate;
+        }
+
+        /* Comic Action FX Pop (THWIP / POW / BAM) */
+        @keyframes comicPop {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.3) rotate(-15deg);
+            }
+
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.2) rotate(8deg);
+            }
+
+            75% {
+                transform: translate(-50%, -50%) scale(0.95) rotate(-3deg);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1.4) rotate(15deg);
+            }
+        }
+
+        .animate-comic-pop {
+            animation: comicPop 0.85s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Starburst Comic Burst Shape */
+        .comic-starburst {
+            clip-path: polygon(50% 0%, 63% 18%, 81% 6%, 79% 27%, 98% 28%, 88% 46%, 100% 64%,
+                    81% 69%, 84% 91%, 65% 82%, 52% 100%, 38% 83%, 19% 92%, 21% 70%,
+                    2% 63%, 13% 46%, 0% 28%, 20% 26%, 17% 7%, 36% 18%);
+        }
+
+        /* Button hover bounce */
+        .comic-btn-hover {
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .comic-btn-hover:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0px #000000;
+        }
+
+        .comic-btn-hover:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000000;
+        }
+    </style>
+</head>
+
+<body
+    class="web-mesh-bg text-spidey-black min-h-screen flex flex-col justify-between p-2 sm:p-5 font-body selection:bg-spidey-yellow selection:text-black">
+
+    <!-- Action Audio Popups Floating Container -->
+    <div id="fx-layer" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
+
+    <div class="max-w-4xl w-full mx-auto flex flex-col gap-3">
+
+        <!-- Top Marvel-style Ribbon -->
+        <div
+            class="bg-spidey-yellow border-4 border-black comic-shadow flex flex-wrap items-center justify-between px-3 py-1.5 font-action text-xs font-black uppercase tracking-wider">
+            <div class="flex items-center gap-2">
+                <span class="bg-black text-white px-2 py-0.5 transform -skew-x-12">MARVEL GROUP</span>
+                <span class="hidden sm:inline">THE AMAZING SPIDER-CHAT #42</span>
+                <span class="text-spidey-red font-black">&bull; 25¢ ORIG.</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <!-- Spider-Sense Live Alert Beacon -->
+                <div id="spider-sense-badge"
+                    class="flex items-center gap-1.5 px-2 py-0.5 bg-black text-white rounded border border-black cursor-pointer transition">
+                    <svg class="w-4 h-4 text-spidey-yellow" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+                    </svg>
+                    <span class="text-[11px] font-comic tracking-widest text-spidey-yellow uppercase"
+                        id="sense-text">SPIDER-SENSE: CALM</span>
+                </div>
+
+                <button id="toggle-sound-btn"
+                    class="p-1 bg-white border-2 border-black comic-shadow-sm hover:bg-yellow-100 transition"
+                    title="Toggle Sound FX">
+                    <span id="sound-status-icon">🔊</span>
+                </button>
+
+                <button id="toggle-settings-btn"
+                    class="px-2 py-0.5 bg-spidey-blue text-white border-2 border-black comic-shadow-sm font-comic tracking-wider text-xs hover:bg-blue-600 transition">
+                    CSS TOKENS
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Comic Chat Panel Container -->
+        <div
+            class="bg-spidey-paper border-4 border-black comic-shadow-lg flex flex-col h-[740px] max-h-[88vh] relative overflow-hidden rounded-sm">
+
+            <!-- Halftone Dot Texture Background -->
+            <div class="benday-pattern absolute inset-0 pointer-events-none opacity-40 z-0"></div>
+
+            <div
+                class="relative z-10 bg-spidey-red border-b-4 border-black p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+
+                <!-- Left: Spidey Icon & Title -->
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-14 h-14 bg-spidey-yellow border-3 border-black comic-shadow-sm flex items-center justify-center rounded-full relative overflow-hidden shrink-0">
+                        <!-- Stylized Spider-Man Mask SVG -->
+                        <svg class="w-11 h-11 text-spidey-red filter drop-shadow-[2px_2px_0px_#000]"
+                            viewBox="0 0 100 100" fill="currentColor">
+                            <path d="M50 8 C25 8 12 30 12 60 C12 85 36 96 50 96 C64 96 88 85 88 60 C88 30 75 8 50 8 Z"
+                                fill="#E22633" stroke="#000" stroke-width="5" />
+                            <!-- Web lines on face -->
+                            <path d="M50 8 L50 96 M12 60 Q50 65 88 60 M22 35 Q50 48 78 35 M22 80 Q50 78 78 80"
+                                stroke="#000" stroke-width="2.5" fill="none" />
+                            <!-- Iconic Angular White Eyes -->
+                            <path d="M26 40 C34 40 45 48 44 64 C35 63 24 55 26 40 Z" fill="#FFF" stroke="#000"
+                                stroke-width="4" />
+                            <path d="M74 40 C66 40 55 48 56 64 C65 63 76 55 74 40 Z" fill="#FFF" stroke="#000"
+                                stroke-width="4" />
+                        </svg>
+                        <div class="absolute -bottom-1 text-[8px] font-action font-black bg-black text-white px-1">NYC
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1
+                                class="font-comic text-2xl sm:text-3xl text-white tracking-wider filter drop-shadow-[2px_2px_0px_#000] leading-none">
+                                WEB-SLINGER COMM // NYC
+                            </h1>
+                            <span
+                                class="bg-spidey-yellow text-black border-2 border-black px-1.5 py-0.2 font-comic text-xs transform rotate-2">
+                                VERIFIED HERO
+                            </span>
+                        </div>
+                        <p
+                            class="font-action text-[11px] text-yellow-200 font-bold uppercase tracking-wider flex items-center gap-2 mt-0.5">
+                            <span>QUEENS, NY</span>
+                            <span>&bull;</span>
+                            <span id="active-companion-title" class="text-white">TALKING TO: PETER PARKER
+                                (SPIDEY)</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: AI Persona Selection Pills & Web Fluid Meter -->
+                <div class="flex flex-col sm:flex-row items-end sm:items-center gap-3">
+
+                    <!-- Web-Fluid Reservoir Gauge -->
+                    <div
+                        class="bg-black text-white px-2.5 py-1 border-2 border-white/80 comic-shadow-sm font-action text-[10px]">
+                        <div class="flex items-center justify-between gap-3 text-spidey-yellow font-black mb-0.5">
+                            <span>WEB-FLUID:</span>
+                            <span id="fluid-counter">88%</span>
+                        </div>
+                        <div class="w-24 bg-zinc-800 h-2 border border-white overflow-hidden">
+                            <div id="fluid-bar"
+                                class="h-full bg-gradient-to-r from-spidey-yellow to-white transition-all duration-300"
+                                style="width: 88%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Persona Selector Dropdown/Buttons -->
+                    <div class="flex items-center bg-black/40 p-1 border-2 border-black rounded comic-shadow-sm gap-1">
+                        <button
+                            class="persona-btn active px-2 py-0.5 font-comic text-xs bg-spidey-yellow text-black border-2 border-black"
+                            data-persona="peter">
+                            SPIDEY
+                        </button>
+                        <button
+                            class="persona-btn px-2 py-0.5 font-comic text-xs bg-white text-black border-2 border-black hover:bg-yellow-200"
+                            data-persona="karen">
+                            KAREN AI
+                        </button>
+                        <button
+                            class="persona-btn px-2 py-0.5 font-comic text-xs bg-white text-black border-2 border-black hover:bg-yellow-200"
+                            data-persona="jjj">
+                            DAILY BUGLE
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div id="chat-stream" class="relative z-10 flex-1 p-4 sm:p-5 overflow-y-auto space-y-4">
+
+                <!-- Narrative Issue Opening Panel (Comic Caption Box) -->
+                <div
+                    class="bg-spidey-yellow border-3 border-black p-3 comic-shadow max-w-lg mx-auto transform -rotate-1 relative benday-red-dots">
+                    <div
+                        class="absolute -top-3 left-4 bg-black text-white px-2 py-0.5 font-action text-[9px] font-black uppercase tracking-widest border border-white">
+                        MEANWHILE, HIGH ABOVE 5TH AVENUE...
+                    </div>
+                    <p class="font-body text-xs sm:text-sm font-bold text-black leading-relaxed pt-1">
+                        "Radio dispatcher reports Green Goblin drones buzzing the Midtown financial district! Grab your
+                        web-shooters, verify your telemetry, and let’s save the neighborhood!"
+                    </p>
+                </div>
+
+                <!-- Bot Message 1: Spidey -->
+                <div class="flex flex-col items-start gap-1 max-w-[85%] sm:max-w-[75%]">
+                    <div class="flex items-center gap-1.5 font-comic text-xs text-spidey-blue font-bold ml-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-spidey-red border border-black"></span>
+                        <span>PETER PARKER (YOUR FRIENDLY NEIGHBORHOOD AI)</span>
+                        <span class="text-zinc-500 font-action text-[10px]">15:42</span>
+                    </div>
+                    <div
+                        class="relative bg-white border-3 border-black text-black font-body text-sm font-bold p-3.5 comic-shadow speech-tail-left rounded-xl">
+                        Yo! Just finished catching a runaway taxi on Queens Boulevard. Spider-Sense is calm, pizza is on
+                        order, and I'm ready to help. What's the mission today? 🕸️
+                    </div>
+                </div>
+
+                <!-- User Message 1 -->
+                <div class="flex flex-col items-end gap-1 max-w-[85%] sm:max-w-[75%] ml-auto">
+                    <div class="flex items-center gap-1.5 font-comic text-xs text-spidey-red font-bold mr-2">
+                        <span class="text-zinc-500 font-action text-[10px]">15:43</span>
+                        <span>YOU (HERO IN TRAINING)</span>
+                    </div>
+                    <div
+                        class="relative bg-spidey-red border-3 border-black text-white font-body text-sm font-bold p-3.5 comic-shadow speech-tail-right rounded-xl">
+                        Quick status check! Did the police scanner pick up any sightings of Doctor Octopus near Brooklyn
+                        Bridge?
+                    </div>
+                </div>
+
+                <!-- Bot Message 2: Spidey -->
+                <div class="flex flex-col items-start gap-1 max-w-[85%] sm:max-w-[75%]">
+                    <div class="flex items-center gap-1.5 font-comic text-xs text-spidey-blue font-bold ml-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-spidey-red border border-black"></span>
+                        <span>PETER PARKER (YOUR FRIENDLY NEIGHBORHOOD AI)</span>
+                        <span class="text-zinc-500 font-action text-[10px]">15:43</span>
+                    </div>
+                    <div
+                        class="relative bg-white border-3 border-black text-black font-body text-sm font-bold p-3.5 comic-shadow speech-tail-left rounded-xl">
+                        Scanning police band 10-4! NYPD flags heavy magnetic disturbances around Tower 4. Metallic
+                        tentacle signatures verified. I recommend ricochet webbing and keeping clear of the East River!
+                    </div>
+                </div>
+
+            </div>
+
+            <div id="typing-container" class="relative z-10 px-4 py-1.5 hidden">
+                <div
+                    class="flex items-center gap-2 max-w-xs bg-spidey-yellow border-2 border-black px-3 py-1.5 comic-shadow-sm transform rotate-1">
+                    <div class="flex gap-1">
+                        <div class="w-2 h-2 bg-spidey-red rounded-full animate-bounce"></div>
+                        <div class="w-2 h-2 bg-spidey-blue rounded-full animate-bounce" style="animation-delay: 0.15s">
+                        </div>
+                        <div class="w-2 h-2 bg-black rounded-full animate-bounce" style="animation-delay: 0.3s"></div>
+                    </div>
+                    <span class="font-comic text-xs text-black uppercase tracking-wider" id="typing-label">
+                        SPIDEY IS SLINGING A RESPONSE...
+                    </span>
+                </div>
+            </div>
+
+            <div
+                class="relative z-10 px-3 py-2 bg-spidey-gray border-t-3 border-black flex items-center gap-1.5 overflow-x-auto text-xs">
+                <span class="font-action font-black text-[10px] text-zinc-600 uppercase shrink-0">CHIPS:</span>
+                <button
+                    class="quick-chip px-2.5 py-1 bg-white hover:bg-yellow-200 border-2 border-black comic-shadow-sm font-comic tracking-wider text-black shrink-0 transition"
+                    data-msg="Run a quick Spider-Sense diagnostic on all five NYC boroughs!">
+                    ⚡ SPIDER-SENSE SCAN
+                </button>
+                <button
+                    class="quick-chip px-2.5 py-1 bg-white hover:bg-yellow-200 border-2 border-black comic-shadow-sm font-comic tracking-wider text-black shrink-0 transition"
+                    data-msg="How much web-fluid do I have left and what web combos should I use?">
+                    🕸️ CHECK FLUID COMBOS
+                </button>
+                <button
+                    class="quick-chip px-2.5 py-1 bg-white hover:bg-yellow-200 border-2 border-black comic-shadow-sm font-comic tracking-wider text-black shrink-0 transition"
+                    data-msg="What is J. Jonah Jameson printing on tomorrow's front page about Spider-Man?">
+                    📰 DAILY BUGLE HEADLINE
+                </button>
+                <button
+                    class="quick-chip px-2.5 py-1 bg-white hover:bg-yellow-200 border-2 border-black comic-shadow-sm font-comic tracking-wider text-black shrink-0 transition"
+                    data-msg="Activate Stark Suit Karen mode! What are the high-voltage taser web specs?">
+                    🤖 KAREN SUIT SPECS
+                </button>
+            </div>
+
+            <div class="relative z-10 p-3 sm:p-4 bg-spidey-yellow border-t-4 border-black">
+                <form id="chat-form" class="flex items-center gap-2">
+
+                    <!-- Fun Comic Action Trigger Sound Dropdown/Button -->
+                    <button type="button" id="fx-burst-btn"
+                        class="comic-btn-hover bg-spidey-blue text-white border-3 border-black p-2.5 comic-shadow-sm rounded font-comic text-sm tracking-wider uppercase flex items-center justify-center shrink-0"
+                        title="Trigger Sound Effect!">
+                        💥 POW!
+                    </button>
+
+                    <!-- Input Bar -->
+                    <div class="relative flex-1">
+                        <input type="text" id="user-input"
+                            placeholder="Type your hero message, kid... (Press Enter to THWIP!)"
+                            class="w-full bg-white border-3 border-black focus:bg-yellow-50 text-black text-sm sm:text-base font-bold px-3.5 py-2.5 comic-shadow-sm outline-none placeholder:text-zinc-500 font-body transition"
+                            autocomplete="off" />
+                    </div>
+
+                    <!-- Send Action Button -->
+                    <button type="submit" id="send-btn"
+                        class="comic-btn-hover bg-spidey-red hover:bg-red-600 text-white font-comic text-xl tracking-wider px-5 py-2 border-3 border-black comic-shadow-sm flex items-center gap-1.5 shrink-0 uppercase">
+                        <span>THWIP!</span>
+                        <svg class="w-4 h-4 transform rotate-45" fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
+                        </svg>
+                    </button>
+
+                    <!-- Clear Button -->
+                    <button type="button" id="clear-chat-btn" title="Clear Chat Log"
+                        class="comic-btn-hover bg-black text-white p-2.5 border-3 border-black comic-shadow-sm font-comic text-xs uppercase shrink-0">
+                        RESET
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+
+        <!-- Bottom Footer Comic Ribbon -->
+        <div class="flex flex-wrap items-center justify-between text-xs font-action font-black text-zinc-400 px-2 py-1">
+            <div>INTO THE CHAT-VERSE &bull; INSPIRED BY STAN LEE & STEVE DITKO</div>
+            <div>NEO-BRUTALIST COMIC ENGINE V3.4</div>
+        </div>
+
+    </div>
+
+    <div id="settings-modal"
+        class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-spidey-paper border-4 border-black comic-shadow-lg max-w-lg w-full p-5 relative">
+            <div class="flex items-center justify-between border-b-3 border-black pb-2 mb-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 bg-spidey-red rounded-full border border-black"></span>
+                    <h2 class="font-comic text-xl text-black tracking-wider">SPIDER-MAN COMIC CSS DESIGN TOKENS</h2>
+                </div>
+                <button id="close-settings-btn"
+                    class="font-comic text-lg bg-spidey-red text-white border-2 border-black w-7 h-7 flex items-center justify-center hover:bg-black">
+                    &times;
+                </button>
+            </div>
+
+            <p class="font-body text-xs font-bold text-zinc-700 mb-3">
+                Copy these pure CSS variables and classes straight into your chatbot project for instant comic book
+                styling!
+            </p>
+
+            <pre id="css-export-box"
+                class="bg-black text-spidey-yellow p-3 border-2 border-black font-action text-[11px] leading-relaxed overflow-x-auto max-h-64 mb-4">
+/* === SPIDER-MAN COMIC DESIGN SYSTEM === */
+:root {
+  --comic-red: #E22633;
+  --comic-blue: #1358C8;
+  --comic-yellow: #FFD200;
+  --comic-black: #10121A;
+  --comic-paper: #FDFCF7;
+  --comic-border: 3px solid #000000;
+  --comic-shadow: 5px 5px 0px #000000;
+}
+
+/* Halftone Ben-Day dots */
+.benday-bg {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.12) 1.5px, transparent 1.5px);
+  background-size: 8px 8px;
+}
+
+/* Comic Speech Bubble */
+.speech-bubble-spidey {
+  background: #FFFFFF;
+  color: #000000;
+  border: var(--comic-border);
+  box-shadow: var(--comic-shadow);
+  border-radius: 12px;
+  font-family: 'Comic Neue', sans-serif;
+  font-weight: 700;
+}</pre>
+
+            <div class="flex items-center justify-end gap-2">
+                <button id="copy-css-btn"
+                    class="comic-btn-hover px-4 py-1.5 bg-spidey-yellow text-black border-2 border-black font-comic text-sm tracking-wider">
+                    COPY CSS TO CLIPBOARD
+                </button>
+                <button id="modal-ok-btn"
+                    class="comic-btn-hover px-4 py-1.5 bg-black text-white border-2 border-black font-comic text-sm tracking-wider">
+                    CLOSE
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =================================================================
+           1. SYNTHESIZED COMIC SOUND FX (NO EXTERNAL AUDIO FILES REQUIRED)
+           ================================================================= */
+        class ComicSoundFX {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) {
+                        this.ctx = new AudioContext();
+                    }
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            // Classic high-velocity webbing "THWIP!" whip sound
+            playThwip() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(1400, now);
+                osc.frequency.exponentialRampToValueAtTime(120, now + 0.12);
+
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.13);
+            }
+
+            // Comic punch burst "POW / BAM!"
+            playPow() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(180, now);
+                osc.frequency.exponentialRampToValueAtTime(40, now + 0.18);
+
+                gain.gain.setValueAtTime(0.25, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.18);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.2);
+            }
+
+            // High-pitch Spider-Sense danger tingling warning
+            playSpiderSense() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const freqs = [880, 1174, 1318, 1760];
+                freqs.forEach((freq, idx) => {
+                    setTimeout(() => {
+                        if (!this.ctx) return;
+                        const now = this.ctx.currentTime;
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now);
+
+                        gain.gain.setValueAtTime(0.08, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+
+                        osc.start(now);
+                        osc.stop(now + 0.09);
+                    }, idx * 60);
+                });
+            }
+
+            toggleSound() {
+                this.enabled = !this.enabled;
+                return this.enabled;
+            }
+        }
+
+        const sfx = new ComicSoundFX();
+
+        // Sound toggle button
+        const soundToggleBtn = document.getElementById('toggle-sound-btn');
+        const soundStatusIcon = document.getElementById('sound-status-icon');
+        soundToggleBtn.addEventListener('click', () => {
+            const active = sfx.toggleSound();
+            soundStatusIcon.textContent = active ? '🔊' : '🔇';
+            if (active) sfx.playThwip();
+        });
+
+        /* =================================================================
+           2. VISUAL COMIC BURST FX SPAWNER (THWIP!, POW!, BAM!, BOOM!)
+           ================================================================= */
+        const FX_WORDS = ['THWIP!', 'POW!', 'BAM!', 'ZAP!', 'WHAM!', 'KAPOW!', 'BZZZT!'];
+        const FX_COLORS = ['#E22633', '#1358C8', '#FFD200', '#FFAE00'];
+
+        function spawnComicBurst(x = null, y = null, wordOverride = null) {
+            const layer = document.getElementById('fx-layer');
+            if (!layer) return;
+
+            const burst = document.createElement('div');
+            const word = wordOverride || FX_WORDS[Math.floor(Math.random() * FX_WORDS.length)];
+            const color = FX_COLORS[Math.floor(Math.random() * FX_COLORS.length)];
+
+            const posX = x !== null ? x : window.innerWidth * (0.3 + Math.random() * 0.4);
+            const posY = y !== null ? y : window.innerHeight * (0.3 + Math.random() * 0.35);
+
+            burst.className = 'absolute animate-comic-pop select-none pointer-events-none flex items-center justify-center';
+            burst.style.left = `${posX}px`;
+            burst.style.top = `${posY}px`;
+
+            burst.innerHTML = `
+        <div class="relative flex items-center justify-center">
+          <div class="comic-starburst w-28 h-28 sm:w-36 sm:h-36 bg-black flex items-center justify-center p-2">
+            <div class="comic-starburst w-24 h-24 sm:w-32 sm:h-32 flex items-center justify-center" style="background-color: ${color};">
+              <span class="font-comic text-2xl sm:text-3xl text-white tracking-widest filter drop-shadow-[2px_2px_0px_#000] transform -rotate-6">
+                ${word}
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+
+            layer.appendChild(burst);
+            setTimeout(() => {
+                burst.remove();
+            }, 900);
+        }
+
+        // Manual burst trigger button
+        const burstBtn = document.getElementById('fx-burst-btn');
+        burstBtn.addEventListener('click', (e) => {
+            const rect = burstBtn.getBoundingClientRect();
+            spawnComicBurst(rect.left + 20, rect.top - 30);
+            sfx.playPow();
+        });
+
+        /* =================================================================
+           3. SPIDER-MAN MULTI-CHARACTER PERSONA ENGINE
+           ================================================================= */
+        let currentPersona = 'peter'; // 'peter' | 'karen' | 'jjj'
+        let webFluid = 88;
+
+        const PERSONA_DATA = {
+            peter: {
+                title: "TALKING TO: PETER PARKER (SPIDEY)",
+                typing: "SPIDEY IS SLINGING A RESPONSE...",
+                avatarName: "PETER PARKER (YOUR FRIENDLY NEIGHBORHOOD AI)",
+                avatarColor: "text-spidey-blue",
+                badgeBg: "bg-spidey-red",
+                reply: (query) => {
+                    const q = query.toLowerCase();
+                    if (q.includes("sense") || q.includes("scan") || q.includes("danger")) {
+                        triggerSpiderSenseAlert("SPIDER-SENSE TINGLING IN SECTOR 4!");
+                        return "WHOA! My Spider-Sense is vibrating like an alarm clock! Trouble spotted near Brooklyn Harbor. Shocker or Rhino is tearing up the shipping containers!";
+                    }
+                    if (q.includes("fluid") || q.includes("shooter") || q.includes("combos")) {
+                        depleteFluid(12);
+                        return `Current cartridge pressure: ${webFluid}%! Pro tip: Double-tap the pressure lever for Web Grenades, or hold down for a continuous parachute web!`;
+                    }
+                    if (q.includes("bugle") || q.includes("jameson") || q.includes("headline")) {
+                        return "Ugh, Jonah's latest editorial says I caused traffic on FDR Drive by existing. He's offering $50 for photos of me faceplanting. Want me to go take a selfie?";
+                    }
+                    if (q.includes("karen") || q.includes("stark") || q.includes("suit")) {
+                        return "Karen's suit diagnostics are all green! Taser webs primed, parachute toggle ready, and the heater coils are set to cozy Queens autumn mode.";
+                    }
+                    return `Gotcha on the web-line! "${query}" noted. Swinging through Manhattan right now, but nothing your friendly neighborhood hero can't handle! 🍕🕸️`;
+                }
+            },
+            karen: {
+                title: "TALKING TO: KAREN (STARK SUIT OS)",
+                typing: "KAREN CALCULATING WEAPON MATRIX...",
+                avatarName: "KAREN // STARK SUIT AI v2.6",
+                avatarColor: "text-cyan-700",
+                badgeBg: "bg-cyan-500",
+                reply: (query) => {
+                    const q = query.toLowerCase();
+                    if (q.includes("taser") || q.includes("specs") || q.includes("voltage")) {
+                        return "Taser web coils activated: 25,000 volts localized discharge. Shock dampening set to non-lethal target pacification. Ready for deployment on your command, Peter.";
+                    }
+                    if (q.includes("fluid") || q.includes("ammo")) {
+                        return `Suit telemetry: Web reservoirs at ${webFluid}% capacity. Rapid-cooling synthesis can restore 20% in 15 seconds if you stay out of direct fire.`;
+                    }
+                    return `Diagnostic complete for query: "${query}". Atmospheric drag is 3% lower than nominal. Recommend web-wings for your next swing across Central Park!`;
+                }
+            },
+            jjj: {
+                title: "TALKING TO: J. JONAH JAMESON (DAILY BUGLE)",
+                typing: "JAMESON IS POUNDING HIS DESK...",
+                avatarName: "J. JONAH JAMESON // EDITOR-IN-CHIEF",
+                avatarColor: "text-amber-800",
+                badgeBg: "bg-black",
+                reply: (query) => {
+                    triggerSpiderSenseAlert("JAMESON'S BLOOD PRESSURE IS OFF THE CHARTS!");
+                    return `HE'S A MENACE! A PUBLIC DEFICIT IN SPANDEX! You want answers to "${query}"?! I WANT PICTURES OF SPIDER-MAN! Parker, where are my front page photos?! You're fired! Wait, you're unfired, get back here!`;
+                }
+            }
+        };
+
+        // Persona buttons
+        const personaBtns = document.querySelectorAll('.persona-btn');
+        const companionTitle = document.getElementById('active-companion-title');
+        const typingLabel = document.getElementById('typing-label');
+
+        personaBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                personaBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-spidey-yellow');
+                    b.classList.add('bg-white');
+                });
+                btn.classList.remove('bg-white');
+                btn.classList.add('active', 'bg-spidey-yellow');
+
+                currentPersona = btn.dataset.persona;
+                companionTitle.textContent = PERSONA_DATA[currentPersona].title;
+                typingLabel.textContent = PERSONA_DATA[currentPersona].typing;
+
+                sfx.playPow();
+                spawnComicBurst(null, null, currentPersona === 'jjj' ? 'MENACE!' : 'SWITCH!');
+            });
+        });
+
+        /* =================================================================
+           4. SPIDER-SENSE DYNAMIC PULSE & FLUID METER
+           ================================================================= */
+        const spiderSenseBadge = document.getElementById('spider-sense-badge');
+        const senseText = document.getElementById('sense-text');
+        let senseTimeout = null;
+
+        function triggerSpiderSenseAlert(customText = "SPIDER-SENSE: TINGLING!") {
+            sfx.playSpiderSense();
+            spiderSenseBadge.classList.add('tingle-active', 'bg-spidey-red');
+            spiderSenseBadge.classList.remove('bg-black');
+            senseText.textContent = customText;
+
+            clearTimeout(senseTimeout);
+            senseTimeout = setTimeout(() => {
+                spiderSenseBadge.classList.remove('tingle-active', 'bg-spidey-red');
+                spiderSenseBadge.classList.add('bg-black');
+                senseText.textContent = "SPIDER-SENSE: CALM";
+            }, 4500);
+        }
+
+        spiderSenseBadge.addEventListener('click', () => {
+            triggerSpiderSenseAlert("SPIDER-SENSE OVERCHARGE!");
+            spawnComicBurst(null, null, "TINGLE!");
+        });
+
+        function depleteFluid(amount = 8) {
+            webFluid = Math.max(12, webFluid - amount);
+            const fluidBar = document.getElementById('fluid-bar');
+            const fluidCounter = document.getElementById('fluid-counter');
+            fluidBar.style.width = `${webFluid}%`;
+            fluidCounter.textContent = `${webFluid}%`;
+
+            if (webFluid < 30) {
+                fluidBar.classList.remove('from-spidey-yellow');
+                fluidBar.classList.add('from-red-500');
+            }
+        }
+
+        /* =================================================================
+           5. CHAT MESSAGING ENGINE & UI RENDERING
+           ================================================================= */
+        const chatStream = document.getElementById('chat-stream');
+        const chatForm = document.getElementById('chat-form');
+        const userInput = document.getElementById('user-input');
+        const typingContainer = document.getElementById('typing-container');
+
+        function getTimeStamp() {
+            const now = new Date();
+            return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        }
+
+        function appendMessage(senderName, text, isUser = false) {
+            const time = getTimeStamp();
+            const wrap = document.createElement('div');
+            wrap.className = `flex flex-col ${isUser ? 'items-end ml-auto' : 'items-start'} gap-1 max-w-[85%] sm:max-w-[75%]`;
+
+            const pData = PERSONA_DATA[currentPersona];
+
+            if (isUser) {
+                wrap.innerHTML = `
+          <div class="flex items-center gap-1.5 font-comic text-xs text-spidey-red font-bold mr-2">
+            <span class="text-zinc-500 font-action text-[10px]">${time}</span>
+            <span>YOU (HERO IN TRAINING)</span>
+          </div>
+          <div class="relative bg-spidey-red border-3 border-black text-white font-body text-sm font-bold p-3.5 comic-shadow speech-tail-right rounded-xl">
+            ${escapeHTML(text)}
+          </div>
+        `;
+            } else {
+                wrap.innerHTML = `
+          <div class="flex items-center gap-1.5 font-comic text-xs ${pData.avatarColor} font-bold ml-2">
+            <span class="w-2.5 h-2.5 rounded-full ${pData.badgeBg} border border-black"></span>
+            <span>${pData.avatarName}</span>
+            <span class="text-zinc-500 font-action text-[10px]">${time}</span>
+          </div>
+          <div class="relative bg-white border-3 border-black text-black font-body text-sm font-bold p-3.5 comic-shadow speech-tail-left rounded-xl">
+            ${escapeHTML(text)}
+          </div>
+        `;
+            }
+
+            chatStream.appendChild(wrap);
+            chatStream.scrollTop = chatStream.scrollHeight;
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag] || tag));
+        }
+
+        function handleSend(text) {
+            if (!text || !text.trim()) return;
+            const clean = text.trim();
+
+            // Append user msg
+            appendMessage("YOU", clean, true);
+            sfx.playThwip();
+            spawnComicBurst(null, null, "THWIP!");
+            depleteFluid(4);
+
+            // Trigger typing animation
+            typingContainer.classList.remove('hidden');
+            chatStream.scrollTop = chatStream.scrollHeight;
+
+            // Simulate character thinking & reply
+            const replyDelay = 550 + Math.random() * 650;
+            setTimeout(() => {
+                typingContainer.classList.add('hidden');
+                const replyText = PERSONA_DATA[currentPersona].reply(clean);
+                appendMessage(PERSONA_DATA[currentPersona].avatarName, replyText, false);
+
+                if (currentPersona === 'jjj') {
+                    sfx.playPow();
+                } else {
+                    sfx.playThwip();
+                }
+            }, replyDelay);
+        }
+
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = userInput.value;
+            if (val.trim()) {
+                handleSend(val);
+                userInput.value = '';
+            }
+        });
+
+        // Quick chip buttons
+        document.querySelectorAll('.quick-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                const msg = chip.dataset.msg;
+                handleSend(msg);
+            });
+        });
+
+        // Clear chat button
+        const clearBtn = document.getElementById('clear-chat-btn');
+        clearBtn.addEventListener('click', () => {
+            chatStream.innerHTML = `
+        <div class="bg-spidey-yellow border-3 border-black p-3 comic-shadow max-w-lg mx-auto transform -rotate-1 relative benday-red-dots">
+          <div class="absolute -top-3 left-4 bg-black text-white px-2 py-0.5 font-action text-[9px] font-black uppercase tracking-widest border border-white">
+            COMM CHANNEL RESET // ISSUE REBOOT
+          </div>
+          <p class="font-body text-xs sm:text-sm font-bold text-black leading-relaxed pt-1">
+            "Web lines wiped clean! Awaiting fresh crime alerts from Queens to Manhattan!"
+          </p>
+        </div>
+      `;
+            webFluid = 98;
+            document.getElementById('fluid-bar').style.width = '98%';
+            document.getElementById('fluid-counter').textContent = '98%';
+            sfx.playPow();
+            spawnComicBurst(null, null, "RESET!");
+        });
+
+        /* =================================================================
+           6. SETTINGS & CSS EXPORT MODAL
+           ================================================================= */
+        const settingsModal = document.getElementById('settings-modal');
+        const toggleSettingsBtn = document.getElementById('toggle-settings-btn');
+        const closeSettingsBtn = document.getElementById('close-settings-btn');
+        const modalOkBtn = document.getElementById('modal-ok-btn');
+        const copyCssBtn = document.getElementById('copy-css-btn');
+        const cssExportBox = document.getElementById('css-export-box');
+
+        function openModal() {
+            settingsModal.classList.remove('hidden');
+            sfx.playPow();
+        }
+        function closeModal() {
+            settingsModal.classList.add('hidden');
+        }
+
+        toggleSettingsBtn.addEventListener('click', openModal);
+        closeSettingsBtn.addEventListener('click', closeModal);
+        modalOkBtn.addEventListener('click', closeModal);
+
+        copyCssBtn.addEventListener('click', () => {
+            const code = cssExportBox.innerText;
+            const ta = document.createElement('textarea');
+            ta.value = code;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+
+            copyCssBtn.textContent = "COPIED TO CLIPBOARD! 🕸️";
+            sfx.playSpiderSense();
+            setTimeout(() => {
+                copyCssBtn.textContent = "COPY CSS TO CLIPBOARD";
+            }, 2000);
+        });
+    </script>
+</body>
+
+</html>
